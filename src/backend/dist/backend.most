@@ -1,0 +1,372 @@
+// Version: 4.0.0
+type AccessType__506863866 = {#single; #subscription};
+type AttemptStatus__868230089 = {#completed; #inProgress};
+type Category__460050100 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    icon : ?Text;
+    id : Nat;
+    name : Text;
+    slug : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Difficulty__971497521 = {#easy; #hard; #medium};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__647985096 =
+  {
+    categories :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        description : Text;
+                        icon : ?Text;
+                        id : Nat;
+                        name : Text;
+                        slug : Text;
+                        updatedAt : Int
+                      }>;
+    options :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        id : Nat;
+                        isCorrect : Bool;
+                        optionText : Text;
+                        questionId : Nat;
+                        updatedAt : Int
+                      }>;
+    questions :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        difficulty : {#easy; #hard; #medium};
+                        explanation : Text;
+                        id : Nat;
+                        questionText : Text;
+                        updatedAt : Int
+                      }>;
+    quizAttempts :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        id : Nat;
+                        quizId : Nat;
+                        score : ?Nat;
+                        startedAt : Int;
+                        status : {#completed; #inProgress};
+                        submittedAt : ?Int;
+                        totalCorrect : ?Nat;
+                        totalWrong : ?Nat;
+                        updatedAt : Int;
+                        userId : Principal
+                      }>;
+    quizQuestions :
+      Map__222667396<Nat,
+                      {
+                        id : Nat;
+                        questionId : Nat;
+                        questionOrder : Nat;
+                        quizId : Nat
+                      }>;
+    quizzes :
+      Map__222667396<Nat,
+                      {
+                        categoryId : Nat;
+                        createdAt : Int;
+                        description : Text;
+                        durationMinutes : Nat;
+                        id : Nat;
+                        isActive : Bool;
+                        price : Nat;
+                        slug : Text;
+                        title : Text;
+                        totalQuestions : Nat;
+                        updatedAt : Int
+                      }>;
+    state : {var nextId : Nat};
+    subscriptionPlans :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        description : Text;
+                        durationDays : Nat;
+                        id : Nat;
+                        isActive : Bool;
+                        name : Text;
+                        price : Nat;
+                        slug : Text;
+                        updatedAt : Int
+                      }>;
+    transactions :
+      Map__222667396<Nat,
+                      {
+                        amount : Nat;
+                        createdAt : Int;
+                        id : Nat;
+                        itemId : Nat;
+                        midtransOrderId : ?Text;
+                        midtransTransactionId : ?Text;
+                        paidAt : ?Int;
+                        paymentMethod : {#qris; #virtualAccount};
+                        paymentStatus :
+                          {#cancelled; #failed; #paid; #pending};
+                        transactionType : {#quiz; #subscription};
+                        updatedAt : Int;
+                        userId : Principal
+                      }>;
+    userAnswers :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        id : Nat;
+                        isCorrect : Bool;
+                        questionId : Nat;
+                        quizAttemptId : Nat;
+                        selectedOptionId : Nat;
+                        updatedAt : Int
+                      }>;
+    userQuizAccess :
+      Map__222667396<Nat,
+                      {
+                        accessType : {#single; #subscription};
+                        completedAt : ?Int;
+                        createdAt : Int;
+                        expiresAt : ?Int;
+                        id : Nat;
+                        isCompleted : Bool;
+                        purchasedAt : Int;
+                        quizId : Nat;
+                        updatedAt : Int;
+                        userId : Principal
+                      }>;
+    userSubscriptions :
+      Map__222667396<Nat,
+                      {
+                        createdAt : Int;
+                        expiresAt : Int;
+                        id : Nat;
+                        isActive : Bool;
+                        startedAt : Int;
+                        subscriptionPlanId : Nat;
+                        updatedAt : Int;
+                        userId : Principal
+                      }>;
+    users :
+      Map__222667396<Principal,
+                      {
+                        avatarUrl : ?Text;
+                        createdAt : Int;
+                        email : Text;
+                        googleId : ?Text;
+                        id : Principal;
+                        name : Text;
+                        role : {#admin; #guest; #user};
+                        updatedAt : Int
+                      }>
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__755287637 = {};
+type Option__301713555 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    isCorrect : Bool;
+    optionText : Text;
+    questionId : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type PaymentMethod__46913440 = {#qris; #virtualAccount};
+type PaymentStatus__1050999476 = {#cancelled; #failed; #paid; #pending};
+type Question__496803352 =
+  {
+    createdAt : Timestamp__301639476;
+    difficulty : Difficulty__971497521;
+    explanation : Text;
+    id : Nat;
+    questionText : Text;
+    updatedAt : Timestamp__301639476
+  };
+type QuizAttempt__529564763 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    quizId : Nat;
+    score : ?Nat;
+    startedAt : Timestamp__301639476;
+    status : AttemptStatus__868230089;
+    submittedAt : ?Timestamp__301639476;
+    totalCorrect : ?Nat;
+    totalWrong : ?Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type QuizQuestion__692474474 =
+  {id : Nat; questionId : Nat; questionOrder : Nat; quizId : Nat};
+type Quiz__713271105 =
+  {
+    categoryId : Nat;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    durationMinutes : Nat;
+    id : Nat;
+    isActive : Bool;
+    price : Nat;
+    slug : Text;
+    title : Text;
+    totalQuestions : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type Role__300349085 = {#admin; #guest; #user};
+type SubscriptionPlan__1072844033 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    durationDays : Nat;
+    id : Nat;
+    isActive : Bool;
+    name : Text;
+    price : Nat;
+    slug : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type TransactionType__430720328 = {#quiz; #subscription};
+type Transaction__958299679 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    itemId : Nat;
+    midtransOrderId : ?Text;
+    midtransTransactionId : ?Text;
+    paidAt : ?Timestamp__301639476;
+    paymentMethod : PaymentMethod__46913440;
+    paymentStatus : PaymentStatus__1050999476;
+    transactionType : TransactionType__430720328;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type UserAnswer__840847301 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    isCorrect : Bool;
+    questionId : Nat;
+    quizAttemptId : Nat;
+    selectedOptionId : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type UserId__158757552 = Principal;
+type UserQuizAccess__9611239 =
+  {
+    accessType : AccessType__506863866;
+    completedAt : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    expiresAt : ?Timestamp__301639476;
+    id : Nat;
+    isCompleted : Bool;
+    purchasedAt : Timestamp__301639476;
+    quizId : Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type UserSubscription__102260085 =
+  {
+    createdAt : Timestamp__301639476;
+    expiresAt : Timestamp__301639476;
+    id : Nat;
+    isActive : Bool;
+    startedAt : Timestamp__301639476;
+    subscriptionPlanId : Nat;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type User__1017055871 =
+  {
+    avatarUrl : ?Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    googleId : ?Text;
+    id : UserId__158757552;
+    name : Text;
+    role : Role__300349085;
+    updatedAt : Timestamp__301639476
+  };
+{
+  "20250624_000000" : (_old : OldActor__755287637) -> NewActor__647985096
+}
+actor  {
+  stable categories :
+    {
+      var root : Node__1000929467<Nat, Category__460050100>;
+      var size : Nat__1040412405
+    };
+  stable options :
+    {
+      var root : Node__1000929467<Nat, Option__301713555>;
+      var size : Nat__1040412405
+    };
+  stable questions :
+    {
+      var root : Node__1000929467<Nat, Question__496803352>;
+      var size : Nat__1040412405
+    };
+  stable quizAttempts :
+    {
+      var root : Node__1000929467<Nat, QuizAttempt__529564763>;
+      var size : Nat__1040412405
+    };
+  stable quizQuestions :
+    {
+      var root : Node__1000929467<Nat, QuizQuestion__692474474>;
+      var size : Nat__1040412405
+    };
+  stable quizzes :
+    {
+      var root : Node__1000929467<Nat, Quiz__713271105>;
+      var size : Nat__1040412405
+    };
+  stable state : {var nextId : Nat};
+  stable subscriptionPlans :
+    {
+      var root : Node__1000929467<Nat, SubscriptionPlan__1072844033>;
+      var size : Nat__1040412405
+    };
+  stable transactions :
+    {
+      var root : Node__1000929467<Nat, Transaction__958299679>;
+      var size : Nat__1040412405
+    };
+  stable userAnswers :
+    {
+      var root : Node__1000929467<Nat, UserAnswer__840847301>;
+      var size : Nat__1040412405
+    };
+  stable userQuizAccess :
+    {
+      var root : Node__1000929467<Nat, UserQuizAccess__9611239>;
+      var size : Nat__1040412405
+    };
+  stable userSubscriptions :
+    {
+      var root : Node__1000929467<Nat, UserSubscription__102260085>;
+      var size : Nat__1040412405
+    };
+  stable users :
+    {
+      var root : Node__1000929467<Principal, User__1017055871>;
+      var size : Nat__1040412405
+    }
+};

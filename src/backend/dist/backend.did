@@ -1,0 +1,321 @@
+type UserSubscription = 
+ record {
+   createdAt: Timestamp;
+   expiresAt: Timestamp;
+   id: nat;
+   isActive: bool;
+   startedAt: Timestamp;
+   subscriptionPlanId: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type UserQuizAccess = 
+ record {
+   accessType: AccessType;
+   completedAt: opt Timestamp;
+   createdAt: Timestamp;
+   expiresAt: opt Timestamp;
+   id: nat;
+   isCompleted: bool;
+   purchasedAt: Timestamp;
+   quizId: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type UserId = principal;
+type UserAnswer = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   isCorrect: bool;
+   questionId: nat;
+   quizAttemptId: nat;
+   selectedOptionId: nat;
+   updatedAt: Timestamp;
+ };
+type User = 
+ record {
+   avatarUrl: opt text;
+   createdAt: Timestamp;
+   email: text;
+   googleId: opt text;
+   id: UserId;
+   name: text;
+   role: Role;
+   updatedAt: Timestamp;
+ };
+type TransactionType = 
+ variant {
+   quiz;
+   subscription;
+ };
+type Transaction = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   id: nat;
+   itemId: nat;
+   midtransOrderId: opt text;
+   midtransTransactionId: opt text;
+   paidAt: opt Timestamp;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   transactionType: TransactionType;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type Timestamp = int;
+type SubscriptionPlan = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   durationDays: nat;
+   id: nat;
+   isActive: bool;
+   name: text;
+   price: nat;
+   slug: text;
+   updatedAt: Timestamp;
+ };
+type Role = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type QuizQuestion = 
+ record {
+   id: nat;
+   questionId: nat;
+   questionOrder: nat;
+   quizId: nat;
+ };
+type QuizAttempt = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   quizId: nat;
+   score: opt nat;
+   startedAt: Timestamp;
+   status: AttemptStatus;
+   submittedAt: opt Timestamp;
+   totalCorrect: opt nat;
+   totalWrong: opt nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type Quiz = 
+ record {
+   categoryId: nat;
+   createdAt: Timestamp;
+   description: text;
+   durationMinutes: nat;
+   id: nat;
+   isActive: bool;
+   price: nat;
+   slug: text;
+   title: text;
+   totalQuestions: nat;
+   updatedAt: Timestamp;
+ };
+type Question = 
+ record {
+   createdAt: Timestamp;
+   difficulty: Difficulty;
+   explanation: text;
+   id: nat;
+   questionText: text;
+   updatedAt: Timestamp;
+ };
+type PaymentStatus = 
+ variant {
+   cancelled;
+   failed;
+   paid;
+   pending;
+ };
+type PaymentMethod = 
+ variant {
+   qris;
+   virtualAccount;
+ };
+type Option = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   isCorrect: bool;
+   optionText: text;
+   questionId: nat;
+   updatedAt: Timestamp;
+ };
+type Difficulty = 
+ variant {
+   easy;
+   hard;
+   medium;
+ };
+type Category = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   icon: opt text;
+   id: nat;
+   name: text;
+   slug: text;
+   updatedAt: Timestamp;
+ };
+type AttemptStatus = 
+ variant {
+   completed;
+   inProgress;
+ };
+type AccessType = 
+ variant {
+   single;
+   subscription;
+ };
+service : {
+  __categories: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Category;
+        }) query;
+  __options: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Option;
+        }) query;
+  __questions: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Question;
+        }) query;
+  __quizAttempts: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          QuizAttempt;
+        }) query;
+  __quizQuestions: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          QuizQuestion;
+        }) query;
+  __quizzes: (ko: opt nat, count: opt nat) -> (vec record {
+                                                     nat;
+                                                     Quiz;
+                                                   }) query;
+  __state: () -> (reserved) query;
+  __subscriptionPlans: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          SubscriptionPlan;
+        }) query;
+  __transactions: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          Transaction;
+        }) query;
+  __userAnswers: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          UserAnswer;
+        }) query;
+  __userQuizAccess: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          UserQuizAccess;
+        }) query;
+  __userSubscriptions: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          UserSubscription;
+        }) query;
+  __users: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          User;
+        }) query;
+  addQuestionToQuiz: (quizId: nat, questionId: nat, questionOrder: nat) ->
+   (QuizQuestion);
+  createCategory: (name: text, slug: text, description: text, icon:
+   opt text) -> (Category);
+  createOption: (questionId: nat, optionText: text, isCorrect: bool) ->
+   (Option);
+  createQuestion: (questionText: text, explanation: text, difficulty:
+   Difficulty) -> (Question);
+  createQuiz: (categoryId: nat, title: text, slug: text, description: 
+   text, durationMinutes: nat, totalQuestions: nat, price: nat) -> (Quiz);
+  createSubscriptionPlan: (name: text, slug: text, description: text, price:
+   nat, durationDays: nat) -> (SubscriptionPlan);
+  createTransaction: (userId: UserId, transactionType: TransactionType,
+   itemId: nat, amount: nat, paymentMethod: PaymentMethod) -> (Transaction);
+  createUser: (id: UserId, name: text, email: text, role: Role, googleId:
+   opt text, avatarUrl: opt text) -> (User);
+  createUserAnswer: (quizAttemptId: nat, questionId: nat, selectedOptionId:
+   nat, isCorrect: bool) -> (UserAnswer);
+  createUserSubscription: (userId: UserId, subscriptionPlanId: nat,
+   startedAt: Timestamp, expiresAt: Timestamp) -> (UserSubscription);
+  deactivateSubscription: (id: nat) -> (opt UserSubscription);
+  deleteCategory: (id: nat) -> (bool);
+  deleteOption: (id: nat) -> (bool);
+  deleteQuestion: (id: nat) -> (bool);
+  deleteQuiz: (id: nat) -> (bool);
+  deleteSubscriptionPlan: (id: nat) -> (bool);
+  deleteUser: (id: UserId) -> (bool);
+  getCategory: (id: nat) -> (opt Category) query;
+  getOption: (id: nat) -> (opt Option) query;
+  getQuestion: (id: nat) -> (opt Question) query;
+  getQuiz: (id: nat) -> (opt Quiz) query;
+  getQuizAttempt: (id: nat) -> (opt QuizAttempt) query;
+  getRecentTransactions: (limit: nat) -> (vec Transaction) query;
+  getSubscriptionPlan: (id: nat) -> (opt SubscriptionPlan) query;
+  getTotalRevenue: () -> (nat) query;
+  getTotalUsers: () -> (nat) query;
+  getTransaction: (id: nat) -> (opt Transaction) query;
+  getUser: (id: UserId) -> (opt User) query;
+  getUserAnswer: (id: nat) -> (opt UserAnswer) query;
+  getUserQuizAccess: (id: nat) -> (opt UserQuizAccess) query;
+  getUserSubscription: (id: nat) -> (opt UserSubscription) query;
+  grantQuizAccess: (userId: UserId, quizId: nat, accessType: AccessType,
+   expiresAt: opt Timestamp) -> (UserQuizAccess);
+  hasActiveSubscription: (userId: UserId) -> (bool) query;
+  hasQuizAccess: (userId: UserId, quizId: nat) -> (bool) query;
+  listAllTransactions: () -> (vec Transaction) query;
+  listCategories: () -> (vec Category) query;
+  listOptionsByQuestion: (questionId: nat) -> (vec Option) query;
+  listQuestions: () -> (vec Question) query;
+  listQuestionsByQuiz: (quizId: nat) -> (vec QuizQuestion) query;
+  listQuizAttemptsByQuiz: (quizId: nat) -> (vec QuizAttempt) query;
+  listQuizAttemptsByUser: (userId: UserId) -> (vec QuizAttempt) query;
+  listQuizzes: () -> (vec Quiz) query;
+  listQuizzesByCategory: (categoryId: nat) -> (vec Quiz) query;
+  listSubscriptionPlans: () -> (vec SubscriptionPlan) query;
+  listTransactionsByUser: (userId: UserId) -> (vec Transaction) query;
+  listUserAnswersByAttempt: (quizAttemptId: nat) -> (vec UserAnswer) query;
+  listUserQuizAccess: (userId: UserId) -> (vec UserQuizAccess) query;
+  listUserSubscriptions: (userId: UserId) -> (vec UserSubscription) query;
+  listUsers: () -> (vec User) query;
+  markQuizAsCompleted: (id: nat) -> (opt UserQuizAccess);
+  markTransactionAsPaid: (id: nat, midtransTransactionId: text) ->
+   (opt Transaction);
+  removeQuestionFromQuiz: (id: nat) -> (bool);
+  startQuizAttempt: (userId: UserId, quizId: nat) -> (QuizAttempt);
+  submitQuizAttempt: (id: nat, score: nat, totalCorrect: nat, totalWrong:
+   nat) -> (opt QuizAttempt);
+  updateCategory: (id: nat, name: text, slug: text, description: text, icon:
+   opt text) -> (opt Category);
+  updateOption: (id: nat, questionId: nat, optionText: text, isCorrect:
+   bool) -> (opt Option);
+  updateQuestion: (id: nat, questionText: text, explanation: text,
+   difficulty: Difficulty) -> (opt Question);
+  updateQuiz: (id: nat, categoryId: nat, title: text, slug: text,
+   description: text, durationMinutes: nat, totalQuestions: nat, price: 
+   nat, isActive: bool) -> (opt Quiz);
+  updateSubscriptionPlan: (id: nat, name: text, slug: text, description:
+   text, price: nat, durationDays: nat, isActive: bool) ->
+   (opt SubscriptionPlan);
+  updateTransactionStatus: (id: nat, status: PaymentStatus, midtransOrderId:
+   opt text, midtransTransactionId: opt text) -> (opt Transaction);
+  updateUser: (id: UserId, name: text, email: text, role: Role, googleId:
+   opt text, avatarUrl: opt text) -> (opt User);
+}

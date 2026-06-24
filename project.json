@@ -1,0 +1,24 @@
+{
+  "overview": "Platform latihan soal dan persiapan ujian untuk pasar Indonesia (CPNS, BUMN, LPDP, dll.) dengan paket satuan dan langganan all-access.",
+  "features": [
+    "Landing page dengan daftar paket soal",
+    "Autentikasi pengguna (email/password dan Google)",
+    "Dashboard user untuk melihat paket aktif dan riwayat transaksi",
+    "Simulasi kuis dengan timer dan pembahasan",
+    "Paket satuan dan paket langganan all-access",
+    "Manajemen konten lengkap oleh admin (CRUD kategori, kuis, soal, paket)",
+    "Logika akses selamanya untuk kuis yang sudah selesai"
+  ],
+  "category": "education",
+  "tags": [
+    "quiz",
+    "exam-preparation",
+    "indonesia",
+    "cpns",
+    "bumn",
+    "lpdp",
+    "education",
+    "e-learning"
+  ],
+  "last_updated": "2026-06-24T15:24:12.570Z"
+}
